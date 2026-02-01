@@ -1,0 +1,19 @@
+services:
+  rqbit:
+    image: ikatson/rqbit:latest
+    container_name: rqbit
+    ports:
+      - 3030:3030 # HTTP API port
+      - 4240:4240 # TCP/uTP BitTorrent port
+    command: >
+      --disable-dht-persistence
+      server
+      start
+      --persistence-location /home/rqbit/db/session.json
+      /home/rqbit/downloads
+
+    volumes:
+      - ./volumes/rqbit-db:/home/rqbit/db
+      - ./volumes/rqbit-cache:/home/rqbit/cache
+      - /home/coldousedbird/torrents:/home/rqbit/downloads
+
